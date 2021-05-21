@@ -1,0 +1,15 @@
+- slurm: GPL w/ exception to allow linking to openssl [source](https://github.com/SchedMD/slurm/blob/master/COPYING)
+- podman: MIT
+- prometheus: Apache v2 [source](https://github.com/prometheus/prometheus/blob/main/LICENSE)
+- grafana: GNU Affero General Public License v3.0 [source](https://github.com/grafana/grafana/blob/master/LICENSE)
+- alertmanager: Apache v2 [source](https://github.com/prometheus/alertmanager/blob/master/LICENSE)
+- opendistro: Apache v2
+- kibana: Apache v2
+- filebeat: elastic [source](https://github.com/elastic/beats/blob/7.12/licenses/ELASTIC-LICENSE.txt)
+- mysql: GPL [source](https://www.mysql.com/products/community/)
+- node exporter: Apache v2 [source](https://github.com/prometheus/node_exporter/blob/master/LICENSE)
+- gcc: GPLv3+ with GCC Runtime Library Exception
+- openmpi: 3-clause BSD [source](https://www.open-mpi.org/community/license.php)
+- intelmpi/mkl: Intel Runtime licence [source](https://software.intel.com/content/www/us/en/develop/articles/intel-mpi-library-licensing-faq.html)
+- openstacksdk: Apache v2 [source](https://opendev.org/openstack/openstacksdk/src/branch/master/LICENSE)
+
