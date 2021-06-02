@@ -21,8 +21,10 @@ By default, addresses are [defined](https://github.com/stackhpc/ansible-slurm-ap
 
 By default, yum update is enabled in packer builds but not for direct configuration. This ensures running ansible against an existing cluster does not (by default) perform updates. To perform updates during direct configuration (i.e. on a live cluster) override the variables in `environments/common/inventory/group_vars/all/update.yml` - the `ansible/adhoc/update-packages.yml` playbook can also be used to avoid running the whole of `ansible/site.yml`.
 
-Alternatively, updates could be performed on a pre-built image using tools such as `virt-customize`:
+Alternatively, updates could be performed on a pre-built image either by:
+- Booting the image, making changes (manually or via ansible) and snapshotting it.
+- Using tools such as `virt-customize`:
 
-```
-$ virt-customize -a <image.qcow2> --run-command "dnf upgrade -y <pkg_name>"
-```
+    ```
+    $ virt-customize -a <image.qcow2> --run-command "dnf upgrade -y <pkg_name>"
+    ```
