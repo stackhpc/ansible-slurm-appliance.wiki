@@ -1,6 +1,6 @@
 The appliance always uses the ansible in `ansible/site.yml` but this can be used in two ways:
 1. To directly configure nodes (baremetal or VM).
-1. To build an image in Packer, which can subsequently be deployed to VMs.
+1. To build an image in Packer, which can subsequently be deployed to nodes.
 
 It is recommended that:
 - An initial deployment is done by directly configuring nodes, probably on a smaller cluster than the final goal. This enables any bugs in config, networking, DNS etc to be worked out. The `ansible/adhoc/tests.yml` can be run to check hardware/software stack performance is as expected.
