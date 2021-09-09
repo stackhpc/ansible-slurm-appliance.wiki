@@ -9,3 +9,27 @@ Hooks from parent environment's don't get run by default as site.yml relies on `
 ```
 
 where `child` and `parent` are the environment names.
+
+### Create a cluster with a combined compute/control/login node
+
+- Create a group `control` containing just the first compute node, and add that group into `hpctests`, e.g. in `environments/<myenv>/inventory/groups`:
+  ```ini
+  [control]
+  combined-compute-0
+
+  [hpctests:children]
+  control
+  ```
+- Do NOT create a group `login` (that is for login-*only* nodes)
+- Create a post-hook like this:
+
+    ```yaml
+    - hosts: control
+      become: true
+      tasks:
+        - name: Prevent ansible_user's processes being killed on compute nodes at job completion
+          replace:
+            path: /etc/slurm/slurm.epilog.clean
+            regexp: 'if \[ \$SLURM_UID -lt 100 \] ; then'
+            replace: "if [[ $SLURM_UID -lt 100 || $SLURM_JOB_USER -eq {{ ansible_user }} ]] ; then"
+    ```
