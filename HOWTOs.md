@@ -1,5 +1,5 @@
 ### Use a hook from a parent environment
-Hooks from parent environment's don't get run by default as site.yml relies on `APPLIANCES_ENVIRONMENT_ROOT` to find them. But you can explicitly run them using :
+Hooks from parent environments don't get run by default as site.yml relies on `APPLIANCES_ENVIRONMENT_ROOT` to find them. But you can explicitly run them using :
 ```yaml
 # environments/child/hooks/pre/yml
 - name: Import parent hook
