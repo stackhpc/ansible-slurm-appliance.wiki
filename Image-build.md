@@ -5,7 +5,7 @@ The appliance always uses the ansible in `ansible/site.yml` but this can be used
 Note that building control node images is not currently supported.
 
 It is recommended that:
-- An initial deployment is done by directly configuring nodes, probably on a smaller cluster than the final goal. This enables any bugs in config, networking, DNS etc to be worked out. The `ansible/adhoc/tests.yml` can be run to check hardware/software stack performance is as expected.
+- An initial deployment is done by directly configuring nodes, probably on a smaller cluster than the final goal. This enables any bugs in config, networking, DNS etc to be worked out. The `ansible/adhoc/hpctests.yml` can be run to check hardware/software stack performance is as expected.
 - Once happy, it is strongly recommended that images are built and deployed to the final cluster. This ensures that nodes can always be replaced and protects against changes in upstream repos (e.g. OpenHPC releases) which make subsequent directly-configured nodes incompatible with the existing cluster.
 
 If using dev/staging/prod environments consider:
