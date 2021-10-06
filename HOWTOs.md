@@ -33,3 +33,10 @@ where `child` and `parent` are the environment names.
             regexp: 'if \[ \$SLURM_UID -lt 100 \] ; then'
             replace: "if [[ $SLURM_UID -lt 100 || $SLURM_JOB_USER -eq {{ ansible_user }} ]] ; then"
     ```
+
+### Rerun slurm configuration fast(ish)
+
+You can rerun the slurm setup (e.g. for partition/node changes, slurm template debugging) faster using:
+```shell
+$ ansible-playbook ansible/slurm.yml --tags openhpc --skip-tags install
+```
