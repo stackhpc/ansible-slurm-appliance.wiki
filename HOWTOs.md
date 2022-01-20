@@ -40,3 +40,17 @@ You can rerun the slurm setup (e.g. for partition/node changes, slurm template d
 ```shell
 $ ansible-playbook ansible/slurm.yml --tags openhpc --skip-tags install
 ```
+
+# Run CI and merge a PR from a fork
+Github won't (by default) inject secrets into forked repos, so the OpenStack-based CI won't run as the runner won't have access to the credentials needed to access our OpenStack. In addition, the repo is configured to require approval on workflows from forked repos (which should therefore be denied, because they can't do anything useful).
+
+The proposed approach is therefore as follows:
+- Review the PR for correctness.
+- Review the PR for safety, i.e. no changes which could leak the repository secrets, provide access to or leak information about our infrastructure
+- Get changes made until happy.
+- Create a new branch and change the merge target for that PR to that new branch.
+- Merge the PR into the new branch - this will run CI.
+- Make tweaks as necessary.
+- Go through normal (internal) review to merge new branch into `main`.
+- Merge new branch into main.
+
