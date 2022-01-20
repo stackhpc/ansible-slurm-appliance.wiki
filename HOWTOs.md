@@ -41,7 +41,7 @@ You can rerun the slurm setup (e.g. for partition/node changes, slurm template d
 $ ansible-playbook ansible/slurm.yml --tags openhpc --skip-tags install
 ```
 
-# Run CI and merge a PR from a fork
+### Run CI and merge a PR from a fork
 Github won't (by default) inject secrets into forked repos, so the OpenStack-based CI won't run as the runner won't have access to the credentials needed to access our OpenStack. In addition, the repo is configured to require approval on workflows from forked repos (which should therefore be denied, because they can't do anything useful).
 
 The proposed approach is therefore as follows:
