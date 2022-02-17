@@ -55,6 +55,7 @@ The proposed approach is therefore as follows:
 - Merge new branch into main.
 
 ### Setup an autoscaling cluster (DRAFT)
+1. Create an app cred (by default in ~/.config/openstack/clouds.yaml or set variables `autoscale_clouds` and `openhpc_rebuild_clouds` pointing to the correct file, for roles `stackhpc.slurm_openstack_tools.{autoscale,rebuild}` respectively).
 1. Create initial cluster with e.g. 2x nodes and check functionality (e.g. run hpctests, check OOD, monitoring etc) to check config is OK.
 1. Run packer build (for compute and login) - see `packer/packer-manifest.json` for image IDs (can do in parallel with 1.).
 1. Optionally, reimage login node.
@@ -74,3 +75,5 @@ The proposed approach is therefore as follows:
 1. Rerun `ansible/slurm.yml` to push this info into the Slurm configuration.
 1. Optionally, login to cluster and check `sinfo` shows above cloud node names in powered-down (`~`) state.
 1. Optionally, run hpctests again to check nodes respond. TODO: not sure this will currently work??
+
+Note: to recover failed autoscaling nodes, run `scontrol update state=power_down nodename=...`, wait for node to change to DOWN state, then run `scontrol update state=resume nodename=...`. Possibly the first step is not actually needed. But if its in `#` (power-up) state (i.e. Slurm hasn't realised its failed yet), you can't resume it.
