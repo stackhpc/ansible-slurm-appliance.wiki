@@ -77,4 +77,4 @@ The proposed approach is therefore as follows:
 1. Optionally, login to cluster and check `sinfo` shows above cloud node names in powered-down (`~`) state.
 1. Optionally, run hpctests again to check nodes respond. TODO: not sure this will currently work??
 
-Note: to recover failed autoscaling nodes, run `scontrol update state=power_down nodename=...`, wait for node to change to DOWN state, then run `scontrol update state=resume nodename=...`. Possibly the first step is not actually needed. But if its in `#` (power-up) state (i.e. Slurm hasn't realised its failed yet), you can't resume it.
+Note: to recover failed autoscaling nodes, check if state is shown as power-ing up (`#`) in sinfo. If it is, wait for it to change to DOWN (i.e. node did not "resume" within ResumeTimeout) then run  exceeded run `scontrol update state=resume nodename=...`. It should change back to `idle~` state.
