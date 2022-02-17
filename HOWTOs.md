@@ -72,6 +72,7 @@ The proposed approach is therefore as follows:
         keypair: slurm-app-ci
         network: stackhpc-ci-geneve
     ```
+1. Set any autoscaling parameters: See [stackhpc.slurm_openstack_tools.rebuild/README.md#role-variables](https://github.com/stackhpc/ansible_collection_slurm_openstack_tools/blob/main/roles/autoscale/README.md#role-variables)
 1. Rerun `ansible/slurm.yml` to push this info into the Slurm configuration.
 1. Optionally, login to cluster and check `sinfo` shows above cloud node names in powered-down (`~`) state.
 1. Optionally, run hpctests again to check nodes respond. TODO: not sure this will currently work??
