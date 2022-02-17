@@ -54,3 +54,23 @@ The proposed approach is therefore as follows:
 - Go through normal (internal) review to merge new branch into `main`.
 - Merge new branch into main.
 
+### Setup an autoscaling cluster (DRAFT)
+1. Create initial cluster with e.g. 2x nodes and check functionality (e.g. run hpctests, check OOD, monitoring etc) to check config is OK.
+1. Run packer build (for compute and login) - see `packer/packer-manifest.json` for image IDs (can do in parallel with 1.).
+1. Optionally, reimage login node.
+1. Optionally, reimage compute nodes and check cluster is still up to test image is OK.
+1. Leave partition(s) defined, but empty them by deleting compute nodes and removing nodes from group definition(s) `<openhpc_cluster_name>_<partition_name>`.
+1. Add `cloud_` definitions to partition definitions, e.g.:
+```
+openhpc_slurm_partitions:
+- name: small
+  cloud_nodes: autoscale-small-[0-1]
+  cloud_instances:
+    flavor: general.v1.tiny
+    image: 34e88d94-9b36-4d73-abfb-df98acea5513
+    keypair: slurm-app-ci
+    network: stackhpc-ci-geneve
+```
+1. Rerun `ansible/slurm.yml` to push this info into the Slurm configuration.
+1. Optionally, login to cluster and check `sinfo` shows above cloud node names in powered-down (`~`) state.
+1. Optionally, run hpctests again to check nodes respond. TODO: not sure this will currently work??
