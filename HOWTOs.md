@@ -78,3 +78,11 @@ The proposed approach is therefore as follows:
 1. Optionally, run hpctests again to check nodes respond.
 
 Note: to recover failed autoscaling nodes, check if state is shown as power-ing up (`#`) in sinfo. If it is, wait for it to change to DOWN (i.e. node did not "resume" within ResumeTimeout) then run  exceeded run `scontrol update state=resume nodename=...`. It should change back to `idle~` state.
+
+## Configure for Open Ondemand
+The CI uses basic auth with a predefined user (which is not `rocky`, as $HOME for `rocky` is not on the shared NFS):
+- Enable basic_users (ansible-controlled users) for all nodes: https://github.com/stackhpc/ansible-slurm-appliance/blob/ood/environments/smslabs-example/inventory/groups#L48
+- Add a user (+ define password): https://github.com/stackhpc/ansible-slurm-appliance/blob/ood/environments/smslabs-example/inventory/group_vars/basic_users/overrides.yml
+- Enable OOD + desktop + jupyter nodes: https://github.com/stackhpc/ansible-slurm-appliance/blob/ood/environments/smslabs-example/inventory/groups#L39
+- Configure OOD for basic_auth: https://github.com/stackhpc/ansible-slurm-appliance/blob/ood/environments/smslabs-example/inventory/group_vars/openondemand/overrides.yml
+- NB: OOD config references the partition small - this is defined here: https://github.com/stackhpc/ansible-slurm-appliance/blob/ood/environments/smslabs-example/inventory/group_vars/openhpc/overrides.yml
