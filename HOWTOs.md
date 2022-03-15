@@ -55,6 +55,9 @@ The proposed approach is therefore as follows:
 - Merge new branch into main.
 
 ### Setup an autoscaling cluster (DRAFT)
+
+TODO: add some notes about the ordering.
+
 1. Create an app cred (by default in ~/.config/openstack/clouds.yaml or set variables `autoscale_clouds` and `openhpc_rebuild_clouds` pointing to the correct file, for roles `stackhpc.slurm_openstack_tools.{autoscale,rebuild}` respectively).
 1. Create initial cluster with e.g. 2x nodes and check functionality (e.g. run hpctests, check OOD, monitoring etc) to check config is OK.
 1. Run packer build (for compute and login) - see `packer/packer-manifest.json` for image IDs (can do in parallel with 1.).
@@ -72,7 +75,7 @@ The proposed approach is therefore as follows:
         keypair: slurm-app-ci
         network: stackhpc-ci-geneve
     ```
-1. Set any autoscaling parameters: See [stackhpc.slurm_openstack_tools.rebuild/README.md#role-variables](https://github.com/stackhpc/ansible_collection_slurm_openstack_tools/blob/main/roles/autoscale/README.md#role-variables).**NB**: `ram_mb` will probably need setting - memory information automatically collected from flavor definition may not match what is seen inside the VM.
+1. Set any autoscaling parameters: See [stackhpc.slurm_openstack_tools.rebuild/README.md#role-variables](https://github.com/stackhpc/ansible_collection_slurm_openstack_tools/blob/main/roles/autoscale/README.md#role-variables).**NB**: Ram and CPU information will need setting.
 1. Rerun `ansible/slurm.yml` to push this info into the Slurm configuration.
 1. Optionally, login to cluster and check `sinfo` shows above cloud node names in powered-down (`~`) state.
 1. Optionally, run hpctests again to check nodes respond.
