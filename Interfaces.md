@@ -13,9 +13,9 @@ Group/host vars:
 - If using `nfs`: Var `nfs_server`. Default in common:all:nfs is ``nfs_server_default`` -> "{{ hostvars[groups['control'] | first ].internal_address }}".
 - All the "service endpoints" in common:all:defaults:
 
-    elasticsearch_address: "{{ hostvars[groups['opendistro'].0].api_address }}"
-    prometheus_address: "{{ hostvars[groups['prometheus'].0].api_address }}"
-    openondemand_address: "{{ hostvars[groups['openondemand'].0].api_address if groups['openondemand'] | count > 0 else '' }}"
+        elasticsearch_address: "{{ hostvars[groups['opendistro'].0].api_address }}"
+        prometheus_address: "{{ hostvars[groups['prometheus'].0].api_address }}"
+        openondemand_address: "{{ hostvars[groups['openondemand'].0].api_address if groups['openondemand'] | count > 0 else '' }}"
 
 
 
