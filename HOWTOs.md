@@ -56,14 +56,14 @@ The proposed approach is therefore as follows:
 
 ### Setup an autoscaling cluster (DRAFT)
 
-TODO: add some notes about the ordering.
+To create an autoscaling cluster requires a compute node image to be build, and defined (along with other things) in the partition definition. If it is desired to create a directly-configured cluster to check configuration before building images this potentially causes a cyclical problem. The ordering below is a suggested way to avoid this when setting up a cluster from scratch. Some notes on alternatives are given after the steps.
 
-1. Create an app cred (by default in ~/.config/openstack/clouds.yaml or set variables `autoscale_clouds` and `openhpc_rebuild_clouds` pointing to the correct file, for roles `stackhpc.slurm_openstack_tools.{autoscale,rebuild}` respectively).
-1. Create initial cluster with e.g. 2x nodes and check functionality (e.g. run hpctests, check OOD, monitoring etc) to check config is OK.
-1. Run packer build (for compute and login) - see `packer/packer-manifest.json` for image IDs (can do in parallel with 1.).
+1. Create an app cred (by default in ~/.config/openstack/clouds.yaml, or set both variables `autoscale_clouds` and `openhpc_rebuild_clouds` with an alternative path).
+1. Create and configure an initial cluster with e.g. 2x nodes and check desired functionality (e.g. check fileshares, IAM, run `hpctests`, check Open Ondemand, monitoring, etc.).
+1. Run packer build (for compute and login). Note image IDs are shown in `packer/packer-manifest.json`.
 1. Optionally, reimage login node.
 1. Optionally, reimage compute nodes and check cluster is still up to test image is OK.
-1. Leave partition(s) defined, but empty them by deleting compute nodes and removing nodes from group definition(s) `<openhpc_cluster_name>_<partition_name>`.
+1. If no non-autoscaling nodes are desired, delete the compute nodes and remove them from the group definition(s) `<openhpc_cluster_name>_<partition_name>`.
 1. Add `cloud_` definitions to partition definitions, e.g.:
     ```
     openhpc_slurm_partitions:
@@ -76,11 +76,15 @@ TODO: add some notes about the ordering.
         network: stackhpc-ci-geneve
     ```
 1. Set any autoscaling parameters: See [stackhpc.slurm_openstack_tools.autoscale/README.md#role-variables](https://github.com/stackhpc/ansible_collection_slurm_openstack_tools/blob/main/roles/autoscale/README.md#role-variables) AND the subsequent [stackhpc.openhpc role variables](https://github.com/stackhpc/ansible_collection_slurm_openstack_tools/blob/main/roles/autoscale/README.md#stackhpcopenhpc-role-variables) section.
-1. Rerun `ansible/slurm.yml` to push this info into the Slurm configuration.
+1. Rerun `ansible/slurm.yml --tags openhpc --skip-tags install` to push this info into the Slurm configuration (the tags/skip-tags arguments are just for speed).
 1. Optionally, login to cluster and check `sinfo` shows above cloud node names in powered-down (`~`) state.
 1. Optionally, run hpctests again to check nodes respond.
 
+The [CI](https://github.com/stackhpc/ansible-slurm-appliance/blob/ci/arcus/.github/workflows/arcus.yml) implements a similar approach except that the cluster has 2x non-autoscaling and 2x autoscaling nodes. For speed, it also builds images in parallel with the initial direct configuration of the 2x non-autoscaling nodes using [pre-](https://github.com/stackhpc/ansible-slurm-appliance/blob/ci/arcus/environments/arcus/hooks/pre.yml) and [post-](https://github.com/stackhpc/ansible-slurm-appliance/blob/ci/arcus/environments/arcus/hooks/post.yml) hooks.
+
 Note: to recover failed autoscaling nodes, check if state is shown as power-ing up (`#`) in sinfo. If it is, wait for it to change to DOWN (i.e. node did not "resume" within ResumeTimeout) then run  exceeded run `scontrol update state=resume nodename=...`. It should change back to `idle~` state.
+
+
 
 ## Configure for Open Ondemand
 The CI uses basic auth with a predefined user (which is not `rocky`, as $HOME for `rocky` is not on the shared NFS):
