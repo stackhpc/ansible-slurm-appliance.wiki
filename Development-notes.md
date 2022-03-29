@@ -12,6 +12,7 @@ Key things:
 - All slurmd nodes (login, compute) need to know control address
 - Control node needs to know login address when using openondemand.
 
+Full list:
 - Cluster name. Var `openhpc_cluster_name`. REQUIRED in environment inventory
 - Slurmctld address. Var `openhpc_slurm_control_host`. Default in common:all:openhpc = `{{ groups['control'] | first }}`. **NB:** maybe should use `.internal_address`?
 - Partition definitions. Var `openhpc_slurm_partitions`. Default in common:all:openhpc is single 'compute' partition. **NB:** requires group `"{{ openhpc_cluster_name }}_compute"` in environment inventory. Could check groups during validation??
