@@ -22,5 +22,9 @@ Group/host vars:
    - grafana, elasticsearch, mysql (x2) passwords (all potentially depending on group placement)
    - munge key (for all openhpc nodes)
 
+# Running install tasks only
+Which roles can we ONLY run the install tasks from, to build a cluster-independent(*)/no-config image?
+
+* It's not really cluster-independent as which features are turned on where may vary.
 
 
