@@ -25,6 +25,27 @@ Group/host vars:
 # Running install tasks only
 Which roles can we ONLY run the install tasks from, to build a cluster-independent(*)/no-config image?
 
+In-appliance roles:
+- basic_users: n/a
+- block_devices: n/a
+- filebeat: n/a but downloads Docker container at [service start](https://github.com/stackhpc/ansible-slurm-appliance/blob/main/ansible/roles/filebeat/templates/filebeat.service.j2#L15))
+- grafana-dashboards: Downloads [grafana dashboards](https://github.com/stackhpc/ansible-slurm-appliance/blob/main/ansible/roles/grafana-dashboards/tasks/main.yml#L35)
+- grafana-datasources: n/a
+- hpctests: n/a but reqd. dnf packages are installed as part of `openhpc_default_packages`.
+- opendistro: n/a but downloads Docker container at [service start](https://github.com/stackhpc/ansible-slurm-appliance/blob/main/ansible/roles/opendistro/templates/opendistro.service.j2#L12).
+- openondemand:
+  - `main.yml` [unnamed task](https://github.com/stackhpc/ansible-slurm-appliance/blob/main/ansible/roles/openondemand/tasks/main.yml#L100) does rpm installs using [osc.ood:install-rpm.yml](https://github.com/OSC/ood-ansible/blob/master/tasks/install-rpm.yml)
+  - `main.yml` [unnamed task](https://github.com/stackhpc/ansible-slurm-appliance/blob/main/ansible/roles/openondemand/tasks/main.yml#L17) does rpm installs using [pam_auth.yml](https://github.com/stackhpc/ansible-slurm-appliance/blob/main/ansible/roles/openondemand/tasks/pam_auth.yml).
+  - `main.yml` [unnamed task] does git downloads using [osc.ood:install-apps.yml](https://github.com/OSC/ood-ansible/blob/master/tasks/install-apps.yml)
+  - `jupyter_compute.yml`: Does yum installs
+  - `vnc_compute.yml`: Does yum installs
+- passwords: 
+- podman
+
+Non-role tasks:
+openhpc_default_packages: TODO
+
+
 * It's not really cluster-independent as which features are turned on where may vary.
 
 
