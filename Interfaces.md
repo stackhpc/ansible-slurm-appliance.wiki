@@ -17,6 +17,9 @@ Group/host vars:
         prometheus_address: "{{ hostvars[groups['prometheus'].0].api_address }}"
         openondemand_address: "{{ hostvars[groups['openondemand'].0].api_address if groups['openondemand'] | count > 0 else '' }}"
 
+- All the secrets in envionrment:all:secrets - see secret role's [defaults](https://github.com/stackhpc/ansible-slurm-appliance/blob/3c22acc78ce3fcd0b41ccb8786870f52539fd69a/ansible/roles/passwords/defaults/main.yml):
+   - grafana, elasticsearch, mysql (x2) passwords (all potentially depending on group placement)
+   - munge key (for all openhpc nodes)
 
 
 
