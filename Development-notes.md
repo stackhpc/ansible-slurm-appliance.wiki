@@ -1,4 +1,5 @@
-Development notes about what information is required as input to the cluster/nodes.
+# Interfaces
+What information is required as input to the cluster/nodes.
 
 Groups:
  - `login`
