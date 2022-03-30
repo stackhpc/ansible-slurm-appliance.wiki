@@ -9,7 +9,8 @@ Groups:
 Group/host vars:
 
 Key things:
-- All slurmd nodes (login, compute) need to know control address
+- All slurmd nodes (default: login, compute) need to know control address
+- All NFS client nodes (default: login, compute) need to know server (default: control) address.
 - For smslabs, control node needs to know login private IP because `openondemand_servername` is defined using it in [group_vars/all/openondemand.yml](https://github.com/stackhpc/ansible-slurm-appliance/blob/main/environments/smslabs-example/inventory/group_vars/all/openondemand.yml) as we use SOCKS proxy to access. But generally, `grafana` (default: control) will need to know openondemand (default: login) external address.
 
 Full list:
