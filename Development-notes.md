@@ -13,7 +13,7 @@ Odd things
 
 Full list for `everything` cluster is shown below.
 
-Note that `api_address` for a host [defaults to](https://github.com/stackhpc/ansible-slurm-appliance/blob/093c54f898631d7adad5711ac88fb0c8d05f902d/environments/common/inventory/group_vars/all/defaults.yml) `inventory_hostname`.
+Note that `api_address` and `internal_address` for hosts both [default to](https://github.com/stackhpc/ansible-slurm-appliance/blob/093c54f898631d7adad5711ac88fb0c8d05f902d/environments/common/inventory/group_vars/all/defaults.yml) `inventory_hostname`.
 
 - `openhpc_cluster_name`: Cluster name. **No default, must be set**.
   - Required for all `openhpc` hosts [here](https://github.com/stackhpc/ansible-role-openhpc/blob/cc318762ffc4aa4a38da1d94b357e19eb9009e06/tasks/runtime.yml#L2), but I think this is over-broad: actually probably only control host & [db host](https://github.com/stackhpc/ansible-role-openhpc/blob/b3b4f44273b2bc91f66d7445a236401ef28ae854/tasks/post-configure.yml) ( openhpc.enable=database) should require it.
