@@ -31,6 +31,7 @@ Note that `api_address` and `internal_address` for hosts both [default to](https
 - `grafana_address`: Default in common:all:grafana is `{{ hostvars[groups['grafana'].0].api_address }}`. Required for grafana host [link](https://github.com/stackhpc/ansible-slurm-appliance/search?q=grafana_address).
   - This should probably be moved to common:all:defaults in line with other service endpoints
 - `openondemand_servername`: **Non-functional default `''`, must be set**. Required for `openondemand` host and `grafana` host [link](https://github.com/stackhpc/ansible-slurm-appliance/blob/57c56f64919abbe800fb974d185a834b68dc292a/environments/common/inventory/group_vars/all/grafana.yml#L16) when both grafana and openondemand exist (which they do for `everything`). **NB** this probably requires either a) a FIP or b) a fixed IP when using SOCKS proxy. For latter case this means the control host needs to have the login node's fixed IP available.
+- **[IN PR]** `cluster_subnet`: **No default, value required**. Cidr of cluster network to allow through firewalld when fail2ban enabled. Required for `firewalld` -> `fail2ban` -> `login` hosts.
 - All the secrets in environment:all:secrets - see secret role's [defaults](https://github.com/stackhpc/ansible-slurm-appliance/blob/3c22acc78ce3fcd0b41ccb8786870f52539fd69a/ansible/roles/passwords/defaults/main.yml):
    - grafana, elasticsearch, mysql (x2) passwords (all potentially depending on group placement)
    - munge key (for all openhpc nodes)
