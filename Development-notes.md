@@ -20,7 +20,7 @@ Note that `api_address` and `internal_address` for hosts both [default to](https
   - **NB:** slurm.conf templating assumes this is only done on a single controller!
 - `openhpc_slurm_control_host`: Slurmctld address. Default in common:all:openhpc = `{{ groups['control'] | first }}`.
   - **NB:** maybe should use `.internal_address`?
-  - Host requirements & comments as above.
+  - Required for all `openhpc` hosts. Is needed as `delegate_to` so must be an inventory_hostname. Is also used as address of slurm controller, which is overloading it really
   - Note Slurm assumes slurmdbd and slurm.conf are in same directory, how does this work configless?
 - `openhpc_slurm_partitions`: Partition definitions. Default in common:all:openhpc is single 'compute' partition. **NB:** requires group `"{{ openhpc_cluster_name }}_compute"` in environment inventory. Could check groups during validation??
   - Host requirements & comments as above (but for control only)
