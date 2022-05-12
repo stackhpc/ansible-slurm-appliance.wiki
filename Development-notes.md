@@ -29,6 +29,8 @@ Note that `api_address` and `internal_address` for hosts both [default to](https
   - Host requirements & comments as above (but for control only)
 
 - `nfs_server`. Default in common:all:nfs is ``nfs_server_default`` -> `"{{ hostvars[groups['control'] | first ].internal_address }}"`. Required for all clients.
+  - For client nodes, could rewrite `fstab` (done by `https://github.com/stackhpc/ansible-role-cluster-nfs/blob/master/tasks/nfs-clients.yml`) using cloud-config's [mount](https://cloudinit.readthedocs.io/en/latest/topics/examples.html#adjust-mount-points-mounted) module.
+
 
 - `elasticsearch_address`: Default in common:all:defaults is `{{ hostvars[groups['opendistro'].0].api_address }}`. Required for `filebeat` and `grafana` hosts - [link](https://github.com/stackhpc/ansible-slurm-appliance/search?q=elasticsearch_address).
 
