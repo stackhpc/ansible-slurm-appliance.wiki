@@ -36,14 +36,16 @@ Note that `api_address` and `internal_address` for hosts both [default to](https
   - Usage: [usage search](https://github.com/stackhpc/ansible-slurm-appliance/search?q=elasticsearch_address)
   - [ansible/roles/filebeat/tasks/config.yml](https://github.com/stackhpc/ansible-slurm-appliance/blob/main/ansible/roles/filebeat/tasks/config.yml) templates out from `filebeat_config_path` [which is](https://github.com/stackhpc/ansible-slurm-appliance/blob/main/environments/common/inventory/group_vars/all/filebeat.yml) [environments/common/files/filebeat/filebeat.yml]https://github.com/stackhpc/ansible-slurm-appliance/blob/main/environments/common/files/filebeat/filebeat.yml). This contains:
   
-    
+```    
 output.elasticsearch:
   hosts: ["{{ elasticsearch_address }}:9200"]
   protocol: "https"
   ssl.verification_mode: none
   username: "admin"
   password: "{{ vault_elasticsearch_admin_password }}"
+```
 
+([docs](https://www.elastic.co/guide/en/beats/filebeat/current/elasticsearch-output.html)). Looks like these [support](https://www.elastic.co/guide/en/beats/libbeat/8.2/config-file-format-env-vars.html) environment vars so potentially could set this from a systemd unit file fragment.
 
 
 - `prometheus_address`: Default in common:all:defaults is `{{ hostvars[groups['prometheus'].0].api_address }}` Required for `prometheus` and `grafana` hosts - [link](https://github.com/stackhpc/ansible-slurm-appliance/search?q=prometheus_address)
