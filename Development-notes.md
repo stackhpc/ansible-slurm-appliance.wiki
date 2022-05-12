@@ -23,7 +23,7 @@ Note that `api_address` and `internal_address` for hosts both [default to](https
   - **NB:** maybe should use `.internal_address`?
   - Required for all `openhpc` hosts. Is needed as `delegate_to` so must be an inventory_hostname. Is also used as address of slurm controller, which is overloading it really
   - Note Slurm assumes slurmdbd and slurm.conf are in same directory, how does this work configless?
-  - For `slurmd` nodes, we could rewrite [/etc/sysconfig/slurmd](https://github.com/stackhpc/ansible-role-openhpc/blob/master/tasks/runtime.yml#L143) using cloud-config's `write_files`. Note this works as the (upstream) [unit file](https://github.com/SchedMD/slurm/blob/master/etc/slurmd.service.in#L11) uses env vars in `ExecStart`.
+  - For `slurmd` nodes, we could rewrite [/etc/sysconfig/slurmd](https://github.com/stackhpc/ansible-role-openhpc/blob/master/tasks/runtime.yml#L143) using cloud-config's `write_files`. Note this works as the (upstream) [unit file](https://github.com/SchedMD/slurm/blob/master/etc/slurmd.service.in#L11) (installed to `/usr/lib/systemd/system/slurmd.service`) uses env vars in `ExecStart`.
 
 - `openhpc_slurm_partitions`: Partition definitions. Default in common:all:openhpc is single 'compute' partition. **NB:** requires group `"{{ openhpc_cluster_name }}_compute"` in environment inventory. Could check groups during validation??
   - Host requirements & comments as above (but for control only)
