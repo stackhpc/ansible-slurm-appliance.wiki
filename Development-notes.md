@@ -43,9 +43,9 @@ Note that `api_address` and `internal_address` for hosts both [default to](https
 
 - `openondemand_servername`: **Non-functional default `''`, must be set**. Required for `openondemand` host and `grafana` host [link](https://github.com/stackhpc/ansible-slurm-appliance/blob/57c56f64919abbe800fb974d185a834b68dc292a/environments/common/inventory/group_vars/all/grafana.yml#L16) when both grafana and openondemand exist (which they do for `everything`). **NB** this probably requires either a) a FIP or b) a fixed IP when using SOCKS proxy. For latter case this means the control host needs to have the login node's fixed IP available.
 
-- All the secrets in environment:all:secrets - see secret role's [defaults](https://github.com/stackhpc/ansible-slurm-appliance/blob/3c22acc78ce3fcd0b41ccb8786870f52539fd69a/ansible/roles/passwords/defaults/main.yml):
+- All the secrets in environment:all:secrets - see secret role's [defaults](https://github.com/stackhpc/ansible-slurm-appliance/blob/main/ansible/roles/passwords/defaults/main.yml):
    - grafana, elasticsearch, mysql (x2) passwords (all potentially depending on group placement)
-   - munge key (for all openhpc nodes):
+   - `vault_openhpc_mungekey` -> `openhpc_munge_key' (for all openhpc nodes):
      - could rewrite [/etc/munge/munge.key](https://github.com/stackhpc/ansible-role-openhpc/blob/master/tasks/runtime.yml#L46) using cloud-init `write_files`.
 
 # Running install tasks only
