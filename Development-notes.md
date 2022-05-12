@@ -45,7 +45,7 @@ output.elasticsearch:
   password: "{{ vault_elasticsearch_admin_password }}"
 ```
 
-([docs](https://www.elastic.co/guide/en/beats/filebeat/current/elasticsearch-output.html)). Looks like these [support](https://www.elastic.co/guide/en/beats/libbeat/8.2/config-file-format-env-vars.html) environment vars so potentially could set this from a systemd unit file fragment.
+([docs](https://www.elastic.co/guide/en/beats/filebeat/current/elasticsearch-output.html)). Looks like these [support](https://www.elastic.co/guide/en/beats/libbeat/8.2/config-file-format-env-vars.html) environment vars, so potentially could set this using a systemd unit file fragment. The current systemd unit file is in the appliance - [ansible/roles/filebeat/templates/filebeat.service.j2](https://github.com/stackhpc/ansible-slurm-appliance/blob/main/ansible/roles/filebeat/templates/filebeat.service.j2)
 
 
 - `prometheus_address`: Default in common:all:defaults is `{{ hostvars[groups['prometheus'].0].api_address }}` Required for `prometheus` and `grafana` hosts - [link](https://github.com/stackhpc/ansible-slurm-appliance/search?q=prometheus_address)
