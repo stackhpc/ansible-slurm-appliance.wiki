@@ -32,7 +32,19 @@ Note that `api_address` and `internal_address` for hosts both [default to](https
   - For client nodes, could rewrite `fstab` (done by `https://github.com/stackhpc/ansible-role-cluster-nfs/blob/master/tasks/nfs-clients.yml`) using cloud-config's [mount](https://cloudinit.readthedocs.io/en/latest/topics/examples.html#adjust-mount-points-mounted) module.
 
 
-- `elasticsearch_address`: Default in common:all:defaults is `{{ hostvars[groups['opendistro'].0].api_address }}`. Required for `filebeat` and `grafana` hosts - [link](https://github.com/stackhpc/ansible-slurm-appliance/search?q=elasticsearch_address).
+- `elasticsearch_address`: Default in common:all:defaults is `{{ hostvars[groups['opendistro'].0].api_address }}`. Required for `filebeat` and `grafana` hosts.
+  - Usage: [usage search](https://github.com/stackhpc/ansible-slurm-appliance/search?q=elasticsearch_address)
+  - [ansible/roles/filebeat/tasks/config.yml](https://github.com/stackhpc/ansible-slurm-appliance/blob/main/ansible/roles/filebeat/tasks/config.yml) templates out from `filebeat_config_path` [which is](https://github.com/stackhpc/ansible-slurm-appliance/blob/main/environments/common/inventory/group_vars/all/filebeat.yml) [environments/common/files/filebeat/filebeat.yml]https://github.com/stackhpc/ansible-slurm-appliance/blob/main/environments/common/files/filebeat/filebeat.yml). This contains:
+  
+    
+output.elasticsearch:
+  hosts: ["{{ elasticsearch_address }}:9200"]
+  protocol: "https"
+  ssl.verification_mode: none
+  username: "admin"
+  password: "{{ vault_elasticsearch_admin_password }}"
+
+
 
 - `prometheus_address`: Default in common:all:defaults is `{{ hostvars[groups['prometheus'].0].api_address }}` Required for `prometheus` and `grafana` hosts - [link](https://github.com/stackhpc/ansible-slurm-appliance/search?q=prometheus_address)
 
