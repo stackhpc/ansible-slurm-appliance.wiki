@@ -18,22 +18,33 @@ Note that `api_address` and `internal_address` for hosts both [default to](https
 - `openhpc_cluster_name`: Cluster name. **No default, must be set**.
   - Required for all `openhpc` hosts [here](https://github.com/stackhpc/ansible-role-openhpc/blob/cc318762ffc4aa4a38da1d94b357e19eb9009e06/tasks/runtime.yml#L2), but I think this is over-broad: actually probably only control host & [db host](https://github.com/stackhpc/ansible-role-openhpc/blob/b3b4f44273b2bc91f66d7445a236401ef28ae854/tasks/post-configure.yml) ( openhpc.enable=database) should require it.
   - **NB:** slurm.conf templating assumes this is only done on a single controller!
+
 - `openhpc_slurm_control_host`: Slurmctld address. Default in common:all:openhpc = `{{ groups['control'] | first }}`.
   - **NB:** maybe should use `.internal_address`?
   - Required for all `openhpc` hosts. Is needed as `delegate_to` so must be an inventory_hostname. Is also used as address of slurm controller, which is overloading it really
   - Note Slurm assumes slurmdbd and slurm.conf are in same directory, how does this work configless?
+  - For `slurmd` nodes, we could rewrite [/etc/sysconfig/slurmd](https://github.com/stackhpc/ansible-role-openhpc/blob/master/tasks/runtime.yml#L143) using cloud-config's `write_files`.
+
 - `openhpc_slurm_partitions`: Partition definitions. Default in common:all:openhpc is single 'compute' partition. **NB:** requires group `"{{ openhpc_cluster_name }}_compute"` in environment inventory. Could check groups during validation??
   - Host requirements & comments as above (but for control only)
+
 - `nfs_server`. Default in common:all:nfs is ``nfs_server_default`` -> `"{{ hostvars[groups['control'] | first ].internal_address }}"`. Required for all clients.
+
 - `elasticsearch_address`: Default in common:all:defaults is `{{ hostvars[groups['opendistro'].0].api_address }}`. Required for `filebeat` and `grafana` hosts - [link](https://github.com/stackhpc/ansible-slurm-appliance/search?q=elasticsearch_address).
+
 - `prometheus_address`: Default in common:all:defaults is `{{ hostvars[groups['prometheus'].0].api_address }}` Required for `prometheus` and `grafana` hosts - [link](https://github.com/stackhpc/ansible-slurm-appliance/search?q=prometheus_address)
+
 - `openondemand_address`: Default in common:all:defaults is `{{ hostvars[groups['openondemand'].0].api_address if groups['openondemand'] | count > 0 else '' }}`. Required for [prometheus](https://github.com/stackhpc/ansible-slurm-appliance/blob/4352108e8fee9e46a01e89e33183030bfaf6e626/environments/common/inventory/group_vars/all/openondemand.yml#L160) host - **NB** this should probably be in prometheus group vars.
+
 - `grafana_address`: Default in common:all:grafana is `{{ hostvars[groups['grafana'].0].api_address }}`. Required for grafana host [link](https://github.com/stackhpc/ansible-slurm-appliance/search?q=grafana_address).
   - This should probably be moved to common:all:defaults in line with other service endpoints
+
 - `openondemand_servername`: **Non-functional default `''`, must be set**. Required for `openondemand` host and `grafana` host [link](https://github.com/stackhpc/ansible-slurm-appliance/blob/57c56f64919abbe800fb974d185a834b68dc292a/environments/common/inventory/group_vars/all/grafana.yml#L16) when both grafana and openondemand exist (which they do for `everything`). **NB** this probably requires either a) a FIP or b) a fixed IP when using SOCKS proxy. For latter case this means the control host needs to have the login node's fixed IP available.
+
 - All the secrets in environment:all:secrets - see secret role's [defaults](https://github.com/stackhpc/ansible-slurm-appliance/blob/3c22acc78ce3fcd0b41ccb8786870f52539fd69a/ansible/roles/passwords/defaults/main.yml):
    - grafana, elasticsearch, mysql (x2) passwords (all potentially depending on group placement)
-   - munge key (for all openhpc nodes)
+   - munge key (for all openhpc nodes):
+     - could rewrite [/etc/munge/munge.key](https://github.com/stackhpc/ansible-role-openhpc/blob/master/tasks/runtime.yml#L46) using cloud-init `write_files`.
 
 # Running install tasks only
 Which roles can we ONLY run the install tasks from, to build a cluster-independent(*)/no-config image?
