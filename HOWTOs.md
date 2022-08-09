@@ -94,3 +94,15 @@ The CI uses basic auth with a predefined user (which is not `rocky`, as $HOME fo
 - Configure OOD for basic_auth: https://github.com/stackhpc/ansible-slurm-appliance/blob/ood/environments/smslabs-example/inventory/group_vars/openondemand/overrides.yml
 - Configure the `ondemand_servername` (**NB:** read the [docs](https://github.com/stackhpc/ansible-slurm-appliance/blob/ood/ansible/roles/openondemand/README.md)!): https://github.com/stackhpc/ansible-slurm-appliance/blob/ood/environments/smslabs-example/inventory/group_vars/all/openondemand.yml
 - NB: OOD config references the partition small - this is defined here: https://github.com/stackhpc/ansible-slurm-appliance/blob/ood/environments/smslabs-example/inventory/group_vars/openhpc/overrides.yml
+
+## Create a suitable image for openstack
+
+If using volume-backed instances you almost-certainly want a `raw` format image, e.g.:
+```
+qemu-img convert -f qcow2 -O raw openhpc-220808-1510.qcow2 openhpc-220808-1510.raw
+openstack image create --disk-format raw --min-disk 20 --file openhpc-220808-1510.raw openhpc-220808-1510.raw
+```
+Then set properties, potentially:
+```
+openstack image set --property hw_rng_model=virtio --property hw_scsi_model=virtio-scsi <image_name>
+```
