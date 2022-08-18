@@ -3,7 +3,7 @@ Hooks from parent environments don't get run by default as site.yml relies on `A
 ```yaml
 # environments/child/hooks/pre/yml
 - name: Import parent hook
-  import_playbook: "{{ lookup('env', 'APPLIANCES_ENVIRONMENT_ROOT')}}/../parent/hooks/pre.yml"
+  import_playbook: "{{ lookup('env', 'APPLIANCES_ENVIRONMENT_ROOT') }}/../parent/hooks/pre.yml"
 ```
 
 where `child` and `parent` are the environment names.
