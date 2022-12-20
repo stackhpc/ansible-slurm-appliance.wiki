@@ -125,7 +125,7 @@ small         up 60-00:00:0      2  down* demo-compute-[0-1]
 duplicate*    up 60-00:00:0      2  down* demo-compute-[0-1]
 ```
 
-# Use a DIB-build image from `rocky-container`
+# Use a DIB-built image from the `rocky-container` element
 
 Problem: `TASK [podman : Reset podman database]` from `bootstrap.yml` will fail with
 ```
