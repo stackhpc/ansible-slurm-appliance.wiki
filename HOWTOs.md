@@ -124,3 +124,32 @@ PARTITION  AVAIL  TIMELIMIT  NODES  STATE NODELIST
 small         up 60-00:00:0      2  down* demo-compute-[0-1]
 duplicate*    up 60-00:00:0      2  down* demo-compute-[0-1]
 ```
+
+# Use a DIB-build image from `rocky-container`
+
+Problem: `TASK [podman : Reset podman database]` from `bootstrap.yml` will fail with
+```
+newuidmap: write to uid_map failed: Operation not permitted\n"
+Error: cannot setup namespace using "/bin/newuidmap": should have setuid or have filecaps setuid: exit status 1
+```
+
+Solution: Add something similar to this to `environments/$ENVIRONMENT/hooks/pre.yml`:
+```yaml
+- hosts: podman
+  become: yes
+  gather_facts: no
+  tasks:
+    - name: Let podman control namespaces
+      # RL GenericCloud images already have these file capabilities set
+      community.general.capabilities: "{{ item }}"
+      loop:
+        - path: /bin/newuidmap
+          capability: cap_setuid+ep
+          state: present
+        - path: /bin/newgidmap
+          capability: cap_setgid+ep
+          state: present
+```
+
+Discussion: These capabilities are already set in a RockyLinux GenericCloud image [during](https://git.rockylinux.org/staging/rpms/shadow-utils/-/blob/r8/SPECS/shadow-utils.spec#L319) the `shadow-utils` package install. Presumably the Dockerfile can't replicate this.
+
