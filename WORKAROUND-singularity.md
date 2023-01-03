@@ -20,7 +20,7 @@ Currently `ohpc-base-compute` package won't install as it declares it requires a
           - numactl
           - perl-interpreter
           - python3
-          #- singularity doesn't exist, it's called singularity-ce or singularity-ohpc
+          #- singularity doesn't exist, it's called singularity-ce (EPEL) or singularity-ohpc
     - name: Install ohpc-base-compute
       shell:
         cmd: rpm -Uvh --nodeps $(repoquery --archlist=x86_64 --location ohpc-base-compute-2.6)
