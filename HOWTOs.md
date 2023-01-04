@@ -102,7 +102,12 @@ openstack image create --disk-format raw --min-disk 20 --file openhpc-220808-151
 ```
 Then set properties, potentially:
 ```
-openstack image set --property hw_rng_model=virtio --property hw_scsi_model=virtio-scsi <image_name>
+openstack image set \
+--property hw_rng_model=virtio \
+--property hw_scsi_model=virtio-scsi \
+--property hw_disk_bus=scsi \
+--property hw_vif_model=virtio \
+<image_name>
 ```
 
 # Define nodes as being in multiple partitions
