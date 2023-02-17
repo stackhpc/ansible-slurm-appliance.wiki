@@ -158,7 +158,7 @@ Solution: Add something similar to this to `environments/$ENVIRONMENT/hooks/pre.
 
 Discussion: These capabilities are already set in a RockyLinux GenericCloud image [during](https://git.rockylinux.org/staging/rpms/shadow-utils/-/blob/r8/SPECS/shadow-utils.spec#L319) the `shadow-utils` package install. Presumably the Dockerfile can't replicate this.
 
-# Use a user-specific venv for a Jupyter notebook launched through Open Ondemand:
+# Use a user-specific venv for a Jupyter notebook launched through Open Ondemand
 
 e.g. on the login node:
 ```
