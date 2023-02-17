@@ -158,3 +158,19 @@ Solution: Add something similar to this to `environments/$ENVIRONMENT/hooks/pre.
 
 Discussion: These capabilities are already set in a RockyLinux GenericCloud image [during](https://git.rockylinux.org/staging/rpms/shadow-utils/-/blob/r8/SPECS/shadow-utils.spec#L319) the `shadow-utils` package install. Presumably the Dockerfile can't replicate this.
 
+# Use a user-specific venv for a Jupyter notebook launched through Open Ondemand:
+
+e.g. on the login node:
+```
+cd
+python3 -m venv venv
+. venv/bin/activate
+pip install -U pip
+pip install ipykernel
+python -m ipykernel install --user --name py376 --display-name "Python 3.7.6"
+```
+
+Then restart your notebook, and select Kernel > Change Kernel > Python 3.7.6.
+
+You can now pip install things in that venv.
+
