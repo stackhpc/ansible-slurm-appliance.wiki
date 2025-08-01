@@ -174,3 +174,14 @@ Then restart your notebook, and select Kernel > Change Kernel > Python 3.7.6.
 
 You can now pip install things in that venv.
 
+
+# SSH into a build VM
+If you haven't specified an ssh keypair/file (so Packer is generating a keypair/file) then the path to the ssh key used should be printed at in the connection info before Packer starts running Ansible. However if that has disappeared off your scrollback something like this can help:
+
+    ssh -i $(/tmp/ansible-key* | head -1) rocky@$BUILD_IP
+
+where you can usually find the build IP using something like:
+    
+    openstack server list | grep openhpc-
+
+(unless you've changed the image name)
