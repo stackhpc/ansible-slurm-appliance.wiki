@@ -99,26 +99,6 @@ openstack image set \
 <image_name>
 ```
 
-# Define nodes as being in multiple partitions
-
-The [openhpc role](https://github.com/stackhpc/ansible-role-openhpc) needs something like this:
-
-```
-openhpc_slurm_partitions:
-    - name: small
-    - name: duplicate
-      partition_params: 
-        Nodes: demo-compute-[0-1] 
-```
-
-In this case there's a group `demo_small` containing nodes `demo-compute-{0,1}` but no group named `demo_duplicate`. Result (didn't actually try running jobs, cluster was down for another reason):
-```
-[root@demo-control rocky]# sinfo
-PARTITION  AVAIL  TIMELIMIT  NODES  STATE NODELIST
-small         up 60-00:00:0      2  down* demo-compute-[0-1]
-duplicate*    up 60-00:00:0      2  down* demo-compute-[0-1]
-```
-
 # Use a DIB-built image from the `rocky-container` element
 
 Problem: `TASK [podman : Reset podman database]` from `bootstrap.yml` will fail with
