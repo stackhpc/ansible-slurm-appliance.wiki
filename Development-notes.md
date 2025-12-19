@@ -1,3 +1,12 @@
+# Host/instance/resource/inventory names
+Updated 19th Dec 2025
+
+The logic is:
+- FQHN is templated from TF [cluster_nodename_template](https://github.com/stackhpc/ansible-slurm-appliance/blob/7d505f42fcc6093a4e9b23a0a2ccd31c640fead4/environments/site/tofu/variables.tf#L340) which is overrideable for node groups (e.g. [site/tofu/control.tf#L7](https://github.com/stackhpc/ansible-slurm-appliance/blob/7d505f42fcc6093a4e9b23a0a2ccd31c640fead4/environments/site/tofu/control.tf#L7))
+- instance names are always the first dotted portion of the FQHN (e.g. [environments/site/tofu/control.tf#L48](https://github.com/stackhpc/ansible-slurm-appliance/blob/7d505f42fcc6093a4e9b23a0a2ccd31c640fead4/environments/site/tofu/control.tf#L48))
+- host name is set as FQHN via cloud-init (e.g. [environments/site/tofu/control.tf#L97](https://github.com/stackhpc/ansible-slurm-appliance/blob/7d505f42fcc6093a4e9b23a0a2ccd31c640fead4/environments/site/tofu/control.tf#L97))
+- the for_each key for the instance in the TF resource is either just "control" or an element of the nodegroups `nodes` parameter (e.g. [environments/site/tofu/node_group/nodes.tf#L158](https://github.com/stackhpc/ansible-slurm-appliance/blob/7d505f42fcc6093a4e9b23a0a2ccd31c640fead4/environments/site/tofu/node_group/nodes.tf#L158)
+
 # Interfaces
 Moved to [here](https://docs.google.com/document/d/1-CIvCVwDDHJapF9pFqfnhCn1bcmIwN0P1Ny-Z-R7KWU/edit?usp=sharing)
 
