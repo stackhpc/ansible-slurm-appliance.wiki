@@ -1,4 +1,4 @@
-# Host/instance/resource/inventory names
+# Host/instance/tofu/inventory names
 Updated 19th Dec 2025
 
 There's a very implicit requirement in various places that `inventory_hostname` is a resolvable name. E.g. [here](https://github.com/stackhpc/ansible-role-openhpc/blob/be6196540ca8007a0e45f2c3b2596ed0ff77fc13/defaults/main.yml#L5)
