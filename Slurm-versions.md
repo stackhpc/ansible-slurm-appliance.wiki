@@ -6,19 +6,19 @@ This page attempts to show this compatibility in terms of appliance versions.
 
 ## Rocky Linux 8
 ```
-Appliance         Slurm      Compatible appliances
----------------   --------   ---------------------
-v2.25.0 - ?       25.05.9    v1.161 onwards
-v2.20 - v2.24.0   25.05.8    v1.161 onwards
-v1.161 - v2.19    23.11.11   TBD
+Appliance         Slurm      Compatible Slurm      Compatible appliances
+---------------   --------   ----------------      ---------------------
+v2.25.0 - ?       25.05.9    24.11, 24.05, 23.11   v1.161 onwards
+v2.20 - v2.24.0   25.05.8    24.11, 24.05, 23.11   v1.161 onwards
+v1.161 - v2.19    23.11.11   23.02, 22.05          TBD             
 ```
 
 ## Rocky Linux 9
 ```
-Appliance         RL9 Slurm  Compatible appliances
----------------   --------   ---------------------
-tbd               26.05.5    v1.161 onwards
-v2.25.0 - ?       25.11.8    v1.161 onwards
-v2.20 - v2.24.0   25.11.4    v1.161 onwards
-v1.161 - v2.19    24.11.5    TBD
+Appliance         RL9 Slurm  Compatible Slurm      Compatible appliances
+---------------   --------   ----------------      ---------------------
+tbd               26.05.5    25.11, 25.05, 24.11   v1.161 onwards
+v2.25.0 - ?       25.11.8    25.05, 24.11, 24.05   v1.161 onwards
+v2.20 - v2.24.0   25.11.4    25.05, 24.11, 24.05   v1.161 onwards
+v1.161 - v2.19    24.11.5    24.05, 23.11, 23.02   TBD
 ```
