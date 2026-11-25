@@ -1,7 +1,7 @@
 ### Use a hook from a parent environment
 Hooks from parent environments don't get run by default as site.yml relies on `APPLIANCES_ENVIRONMENT_ROOT` to find them. But you can explicitly run them using :
 ```yaml
-# environments/child/hooks/pre/yml
+# environments/child/hooks/pre.yml
 - name: Import parent hook
   import_playbook: "{{ lookup('env', 'APPLIANCES_ENVIRONMENT_ROOT') }}/../parent/hooks/pre.yml"
 ```
